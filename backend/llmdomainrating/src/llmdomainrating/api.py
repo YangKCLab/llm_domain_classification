@@ -100,7 +100,24 @@ class AnthropicClient(BaseClient):
     # `temperature` and explicitly disable thinking so responses stay
     # non-reasoning and comparable to the dated 3.5/3.7/4.5-gen entries. Older
     # dated models keep the `temperature=0` path.
-    FIVE_GEN_MODELS = {"claude-sonnet-5"}
+    #
+    # The 5.5 generation differs per model (the pinned SDK predates these
+    # fields, so they are passed as plain dict keys):
+    # - claude-haiku-5-5: `thinking: disabled` is accepted (default effort is
+    #   medium), so it stays non-reasoning.
+    # - claude-sonnet-5-5: `thinking: disabled` returns HTTP 400. The
+    #   documented way to run without thinking is `between_tools`, which only
+    #   allows thinking between tool calls; this prompt uses no tools.
+    # - claude-opus-5-5: thinking cannot be turned off. We omit `thinking`
+    #   and set effort to low, and the dashboard lists it as a reasoning model.
+    THINKING_DISABLED_MODELS = {"claude-sonnet-5", "claude-haiku-5-5"}
+    THINKING_BETWEEN_TOOLS_MODELS = {"claude-sonnet-5-5"}
+    LOW_EFFORT_THINKING_MODELS = {"claude-opus-5-5"}
+    FIVE_GEN_MODELS = (
+        THINKING_DISABLED_MODELS
+        | THINKING_BETWEEN_TOOLS_MODELS
+        | LOW_EFFORT_THINKING_MODELS
+    )
 
     def __init__(self, api_key: str = None):
         if api_key is None:
@@ -111,24 +128,41 @@ class AnthropicClient(BaseClient):
     def _create_api_client(self):
         self.client = Anthropic(api_key=self.api_key)
 
+    def build_request(self, domain: str, model: str) -> dict:
+        """Return the Messages API parameters for one domain.
+
+        Used by both `query_model` and the batch script, so the two paths
+        send identical requests.
+        """
+        params = dict(
+            model=model,
+            system=SYS_BASE,
+            messages=[
+                {
+                    "role": "user",
+                    "content": f"{USER_INSTRUCTION.format(domain=domain)}\n{USER_FORMAT}",
+                }
+            ],
+            max_tokens=8192,
+        )
+        if model in self.THINKING_DISABLED_MODELS:
+            params["thinking"] = {"type": "disabled"}
+        elif model in self.THINKING_BETWEEN_TOOLS_MODELS:
+            params["thinking"] = {"type": "between_tools"}
+        elif model in self.LOW_EFFORT_THINKING_MODELS:
+            params["output_config"] = {"effort": "low"}
+        else:
+            params["temperature"] = 0
+        return params
+
     def query_model(self, domain: str, model: str) -> str:
         try:
-            kwargs = dict(
-                model=model,
-                system=SYS_BASE,
-                messages=[
-                    {
-                        "role": "user",
-                        "content": f"{USER_INSTRUCTION.format(domain=domain)}\n{USER_FORMAT}",
-                    }
-                ],
-                max_tokens=8192,
-            )
-            if model in self.FIVE_GEN_MODELS:
-                kwargs["thinking"] = {"type": "disabled"}
-            else:
-                kwargs["temperature"] = 0
-            resp = self.client.messages.create(**kwargs)
+            kwargs = self.build_request(domain, model)
+            # The pinned SDK has no `output_config` argument; send it raw.
+            extra_body = {}
+            if "output_config" in kwargs:
+                extra_body["output_config"] = kwargs.pop("output_config")
+            resp = self.client.messages.create(**kwargs, extra_body=extra_body or None)
             return resp.to_json()
         except Exception as e:
             print(f"Error: {e}")

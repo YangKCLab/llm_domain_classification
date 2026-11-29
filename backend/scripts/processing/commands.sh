@@ -46,6 +46,13 @@ uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude
 
 uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude-sonnet-5.parquet claude-sonnet-5 Anthropic non_reasoning
 
+uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude-haiku-5-5.parquet claude-haiku-5-5 Anthropic non_reasoning
+
+uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude-sonnet-5-5.parquet claude-sonnet-5-5 Anthropic non_reasoning
+
+# Thinking cannot be turned off on Opus 5.5 (run at effort low).
+uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude-opus-5-5.parquet claude-opus-5-5 Anthropic reasoning
+
 # XAI
 uv run gen_stats.py ../../../data/intermediate/parsed_responses/xai/grok-3-beta.parquet grok-3-beta XAI non_reasoning
 
