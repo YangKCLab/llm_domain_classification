@@ -46,6 +46,8 @@ uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude
 
 uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude-sonnet-5.parquet claude-sonnet-5 Anthropic non_reasoning
 
+uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude-opus-5.parquet claude-opus-5 Anthropic non_reasoning
+
 uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude-haiku-5-5.parquet claude-haiku-5-5 Anthropic non_reasoning
 
 uv run gen_stats.py ../../../data/intermediate/parsed_responses/anthropic/claude-sonnet-5-5.parquet claude-sonnet-5-5 Anthropic non_reasoning

@@ -70,6 +70,12 @@ model_prices = {
             "cache_write": 2.5,
             "cache_read": 0.2,
         },
+        "claude-opus-5": {
+            "input": 5,
+            "output": 25,
+            "cache_write": 6.25,
+            "cache_read": 0.5,
+        },
         # 5.5 generation, standard (non-batch) list prices. Batch requests are
         # billed at 50% of these; the dashboard reports list price so the cost
         # column stays comparable across models.

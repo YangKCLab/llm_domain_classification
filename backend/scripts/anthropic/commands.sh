@@ -45,3 +45,10 @@ done
 for m in claude-haiku-5-5 claude-sonnet-5-5 claude-opus-5-5; do
     uv run parse_anthropic.py anthropic $m ../../../data/intermediate/raw_responses/anthropic/$m ../../../data/intermediate/parsed_responses/anthropic/$m.parquet
 done
+
+# Claude Opus 5 (thinking disabled) through the Message Batches API.
+uv run batch_anthropic.py submit ../../../data/source/dashboard_query_list.csv claude-opus-5 ../../../data/intermediate/raw_responses/anthropic/claude-opus-5 ../../../data/intermediate/batch_state/anthropic
+
+# uv run batch_anthropic.py collect ../../../data/intermediate/batch_state/anthropic/claude-opus-5-<batch_id>.json
+
+uv run parse_anthropic.py anthropic claude-opus-5 ../../../data/intermediate/raw_responses/anthropic/claude-opus-5 ../../../data/intermediate/parsed_responses/anthropic/claude-opus-5.parquet

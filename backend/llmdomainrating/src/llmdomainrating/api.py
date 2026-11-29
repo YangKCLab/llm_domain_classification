@@ -110,7 +110,9 @@ class AnthropicClient(BaseClient):
     #   allows thinking between tool calls; this prompt uses no tools.
     # - claude-opus-5-5: thinking cannot be turned off. We omit `thinking`
     #   and set effort to low, and the dashboard lists it as a reasoning model.
-    THINKING_DISABLED_MODELS = {"claude-sonnet-5", "claude-haiku-5-5"}
+    # - claude-opus-5: `thinking: disabled` is accepted at effort high or
+    #   below (default is high), so it stays non-reasoning.
+    THINKING_DISABLED_MODELS = {"claude-sonnet-5", "claude-opus-5", "claude-haiku-5-5"}
     THINKING_BETWEEN_TOOLS_MODELS = {"claude-sonnet-5-5"}
     LOW_EFFORT_THINKING_MODELS = {"claude-opus-5-5"}
     FIVE_GEN_MODELS = (
