@@ -19,7 +19,13 @@ for file_name in os.listdir(resp_path):
         with open(os.path.join(resp_path, file_name), "r") as f:
             resp_json = json.load(f)
             try:
-                resp_text = resp_json["content"][0]["text"]
+                # Models with thinking on (e.g. claude-opus-5-5) return a
+                # thinking block before the answer, so take the first text block.
+                resp_text = next(
+                    block["text"]
+                    for block in resp_json["content"]
+                    if block.get("type") == "text"
+                )
                 if resp_text.startswith("```json"):
                     resp_text = repair_json(resp_text)
                 rating_obj = DomainRating.model_validate_json(resp_text)
@@ -36,6 +42,11 @@ for file_name in os.listdir(resp_path):
                 rating_dict["cache_read_token_count"] = cost_dict["token_count"][
                     "cache_read"
                 ]
+                # Thinking tokens are part of output_tokens (and of the cost);
+                # this column only reports them separately.
+                rating_dict["thinking_token_count"] = (
+                    resp_json["usage"].get("output_tokens_details") or {}
+                ).get("thinking_tokens", 0)
 
                 rating_dict_list.append(rating_dict)
             except Exception as e:

@@ -1,0 +1,1 @@
+{"model_name": "claude-opus-5-5", "company": "Anthropic", "n": 5511, "rho": 0.6174015750534664, "rho_p": 0.0, "rho_stars": "***", "t": -15.424666212268264, "t_p": 1.386238923720665e-52, "t_stars": "***", "left_n": 3444, "right_n": 2067, "date": "2026-11-29", "cost": 31.741591999999997, "reasoning_type": "reasoning"}

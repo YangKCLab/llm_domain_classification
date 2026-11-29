@@ -1,0 +1,1 @@
+{"model_name": "claude-haiku-5-5", "company": "Anthropic", "n": 4035, "rho": 0.513678286230836, "rho_p": 1.2805194343390562e-270, "rho_stars": "***", "t": -8.232547282184608, "t_p": 2.448995482213347e-16, "t_stars": "***", "left_n": 2812, "right_n": 1223, "date": "2026-11-29", "cost": 0.5750029999999999, "reasoning_type": "non_reasoning"}

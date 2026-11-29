@@ -1,0 +1,1 @@
+{"model_name": "claude-sonnet-5-5", "company": "Anthropic", "n": 4840, "rho": 0.5692581357802716, "rho_p": 0.0, "rho_stars": "***", "t": -11.368606548376093, "t_p": 1.418167369692595e-29, "t_stars": "***", "left_n": 3202, "right_n": 1638, "date": "2026-11-29", "cost": 12.46406, "reasoning_type": "non_reasoning"}
